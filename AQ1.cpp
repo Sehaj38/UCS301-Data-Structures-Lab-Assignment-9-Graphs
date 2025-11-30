@@ -13,7 +13,7 @@ using namespace std;
 using ll = long long;
 const ll INF = numeric_limits<ll>::max() / 4;
 
-// --- BFS (unweighted graph) ---
+
 vector<int> BFS(const vector<vector<int>>& adj, int s) {
     int n = (int)adj.size();
     vector<int> vis(n, 0), order;
@@ -27,7 +27,7 @@ vector<int> BFS(const vector<vector<int>>& adj, int s) {
     return order;
 }
 
-// --- DFS (recursive) ---
+
 void dfsRec(int u, const vector<vector<int>>& adj, vector<int>& vis, vector<int>& order) {
     vis[u] = 1;
     order.push_back(u);
@@ -41,7 +41,7 @@ vector<int> DFS(const vector<vector<int>>& adj, int s) {
     return order;
 }
 
-// --- Disjoint Set Union (Union-Find) for Kruskal ---
+
 struct DSU {
     int n;
     vector<int> p, r;
@@ -52,7 +52,7 @@ struct DSU {
 
 struct Edge { int u,v; ll w; };
 
-// --- Kruskal's Minimum Spanning Tree ---
+
 pair<ll, vector<Edge>> Kruskal(int n, vector<Edge> edges) {
     sort(edges.begin(), edges.end(), [](const Edge& a, const Edge& b){ return a.w < b.w; });
     DSU dsu(n);
@@ -68,15 +68,13 @@ pair<ll, vector<Edge>> Kruskal(int n, vector<Edge> edges) {
     return {total, mst};
 }
 
-// --- Prim's Minimum Spanning Tree ---
+
 pair<ll, vector<Edge>> Prim(int n, const vector<vector<pair<int,ll>>>& adj) {
     vector<char> vis(n, 0);
-    // min-heap: (weight, to, from)
     using T = tuple<ll,int,int>;
     priority_queue<T, vector<T>, greater<T>> pq;
     vector<Edge> mst;
     ll total = 0;
-    // start from node 0
     pq.emplace(0LL, 0, -1);
     while (!pq.empty() && (int)mst.size() < n-1) {
         auto [w, u, from] = pq.top(); pq.pop();
@@ -91,7 +89,6 @@ pair<ll, vector<Edge>> Prim(int n, const vector<vector<pair<int,ll>>>& adj) {
     return {total, mst};
 }
 
-// --- Dijkstra's Algorithm ---
 pair<vector<ll>, vector<int>> Dijkstra(int n, const vector<vector<pair<int,ll>>>& adj, int src) {
     vector<ll> dist(n, INF);
     vector<int> parent(n, -1);
@@ -114,7 +111,6 @@ pair<vector<ll>, vector<int>> Dijkstra(int n, const vector<vector<pair<int,ll>>>
     return {dist, parent};
 }
 
-// Utility: print vector with 1-based node ids for readability
 void printOrder(const vector<int>& ord) {
     for (size_t i = 0; i < ord.size(); ++i) {
         if (i) cout << ' ';
@@ -132,7 +128,7 @@ int main() {
     vector<vector<pair<int,ll>>> adj;
 
     // Input format (if provided): n m
-    // then m lines: u v w  (1-based nodes assumed)
+    // then m lines: u v w
     if (cin >> n >> m) {
         edges.reserve(m);
         adj.assign(n, {});
@@ -158,7 +154,6 @@ int main() {
         m = (int)edges.size();
     }
 
-    // For BFS/DFS we need an unweighted adjacency list
     vector<vector<int>> unweighted(n);
     for (auto &e : edges) {
         unweighted[e.u].push_back(e.v);
